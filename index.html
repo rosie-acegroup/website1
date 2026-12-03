@@ -333,7 +333,47 @@ footer{background:var(--black);padding:4rem 3.5rem 2.5rem;width:100%;margin:0;}
 .hero-ul path{fill:none !important;stroke:#dba0b2 !important;stroke-width:7;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:340;animation:ulDraw 1s cubic-bezier(.6,0,.2,1) 1.3s forwards;}
 @keyframes ulDraw{to{stroke-dashoffset:0;}}
 @media (prefers-reduced-motion:reduce){.hero .hw{opacity:1;transform:none;filter:none;animation:none;}.hero-ul path{stroke-dashoffset:0;animation:none;}}
-@media(max-width:768px){.hero h1.hero-statement{font-size:clamp(38px,11vw,56px) !important;}}
+
+
+/* ===== MOBILE POLISH (2026-12-03) ===== */
+@media(max-width:768px){
+  .hero{padding:7rem 1.25rem 4.5rem !important;min-height:88vh;}
+  .hero h1.hero-statement{font-size:clamp(30px,8.6vw,44px) !important;line-height:1.08 !important;max-width:100%;margin-bottom:2rem;}
+  .hero-ul path{stroke-width:9;}
+  .brands-section{padding:3rem 0;}
+  .brands-lbl{margin-bottom:1.6rem;}
+  .brand-name{font-size:20px;}
+  .svc,.pr{padding:4rem 1.25rem !important;}
+  .svc-title{font-size:clamp(34px,10vw,44px) !important;margin-bottom:1.8rem !important;}
+  .svc-row summary{padding:1.4rem 0.1rem;}
+  .svc-name{font-size:clamp(22px,6.4vw,28px);}
+  .svc-after{margin-top:2rem;}
+  .pr-step:last-child:nth-child(odd){grid-column:1 / -1;border-left:none;}
+  .pr-desc{font-size:14px;}
+  .peek{padding:4rem 1.25rem 3.5rem;}
+  .peek-h{margin-bottom:2rem;}
+  .peek-row{flex-wrap:wrap;justify-content:center;gap:1rem;overflow:visible;padding:0.5rem 0 1rem;}
+  .peek-item,.peek-item:nth-child(3){width:28vw;height:28vw;max-width:130px;max-height:130px;margin-top:0 !important;}
+  .peek-btn{margin-top:1.6rem;}
+  .testimonials{padding:4rem 1.25rem !important;}
+  .test-heading{text-align:center;}
+  .ig-section{padding:3.5rem 1.25rem !important;}
+  .ig-header{flex-direction:column;gap:1rem;text-align:center;}
+  .cta-section{padding:4rem 1.25rem;}
+  footer{padding:3.5rem 1.5rem 2rem;}
+  .footer-top{flex-direction:column;align-items:center;text-align:center;gap:2rem;}
+  .footer-logo{display:flex;justify-content:center;}
+  .footer-tagline{text-align:center;margin-left:auto;margin-right:auto;}
+  .footer-col{align-items:center;}
+  .footer-bottom{flex-direction:column;gap:0.6rem;text-align:center;}
+}
+
+.svc-arrow{display:inline-flex;}
+.svc-arrow svg{display:block;width:1em;height:1em;}
+.svc-arrow svg path{fill:none !important;stroke:currentColor !important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+@media(max-width:768px){
+  .peek-row{flex-wrap:wrap !important;justify-content:center !important;}
+}
 </style>
 </head>
 <body>
@@ -576,27 +616,27 @@ footer{background:var(--black);padding:4rem 3.5rem 2.5rem;width:100%;margin:0;}
     <h2 class="svc-title" style="margin-bottom:2.5rem;">Our Services</h2>
     <div class="svc-list">
     <details class="svc-row">
-      <summary><span class="svc-num">01</span><span class="svc-name">Strategy</span><span class="svc-desc">We start with the thinking. The concept, who it's for, and how it gets people through the door.</span><span class="svc-arrow" aria-hidden="true">&#8600;</span></summary>
+      <summary><span class="svc-num">01</span><span class="svc-name">Strategy</span><span class="svc-desc">We start with the thinking. The concept, who it's for, and how it gets people through the door.</span><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M6 6 L18 18 M18 8 V18 H8"/></svg></span></summary>
       <div class="svc-body"><ul><li>Concept &amp; Creative Direction</li><li>Audience &amp; Positioning</li><li>Creative Brainstorming</li><li>Partnerships</li></ul><a class="svc-link" href="https://calendar.app.google/EU2VC3yn3CXfveAT8" target="_blank">Let's talk &rarr;</a></div>
     </details>
     <details class="svc-row">
-      <summary><span class="svc-num">02</span><span class="svc-name">Content</span><span class="svc-desc">We lead with content and finish with content. Teasers that build buzz before doors open, then shoots and filming on the day.</span><span class="svc-arrow" aria-hidden="true">&#8600;</span></summary>
+      <summary><span class="svc-num">02</span><span class="svc-name">Content</span><span class="svc-desc">We lead with content and finish with content. Teasers that build buzz before doors open, then shoots and filming on the day.</span><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M6 6 L18 18 M18 8 V18 H8"/></svg></span></summary>
       <div class="svc-body"><ul><li>Pre-Event Teasers</li><li>Content Shoots</li><li>On-Site Video &amp; Photography</li><li>Social Media Content</li><li>Recap Content</li></ul><a class="svc-link" href="https://calendar.app.google/EU2VC3yn3CXfveAT8" target="_blank">Let's talk &rarr;</a></div>
     </details>
     <details class="svc-row">
-      <summary><span class="svc-num">03</span><span class="svc-name">Branding &amp; Design</span><span class="svc-desc">Your brand, built for the room. Everything people see, touch and take home.</span><span class="svc-arrow" aria-hidden="true">&#8600;</span></summary>
+      <summary><span class="svc-num">03</span><span class="svc-name">Branding &amp; Design</span><span class="svc-desc">Your brand, built for the room. Everything people see, touch and take home.</span><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M6 6 L18 18 M18 8 V18 H8"/></svg></span></summary>
       <div class="svc-body"><ul><li>Event Branding</li><li>Logo &amp; Identity</li><li>Signage &amp; Print</li><li>Merch</li><li>PR Mailers</li></ul><a class="svc-link" href="https://calendar.app.google/EU2VC3yn3CXfveAT8" target="_blank">Let's talk &rarr;</a></div>
     </details>
     <details class="svc-row">
-      <summary><span class="svc-num">04</span><span class="svc-name">Marketing</span><span class="svc-desc">Getting the right people there, in their inbox, on their feed and on the street.</span><span class="svc-arrow" aria-hidden="true">&#8600;</span></summary>
+      <summary><span class="svc-num">04</span><span class="svc-name">Marketing</span><span class="svc-desc">Getting the right people there, in their inbox, on their feed and on the street.</span><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M6 6 L18 18 M18 8 V18 H8"/></svg></span></summary>
       <div class="svc-body"><ul><li>Event Marketing</li><li>Email Marketing</li><li>Campaigns</li><li>Guerrilla Marketing</li></ul><a class="svc-link" href="https://calendar.app.google/EU2VC3yn3CXfveAT8" target="_blank">Let's talk &rarr;</a></div>
     </details>
     <details class="svc-row">
-      <summary><span class="svc-num">05</span><span class="svc-name">The Activation</span><span class="svc-desc">The pop up, the live event, the moment people leave the house for. We build it and run it.</span><span class="svc-arrow" aria-hidden="true">&#8600;</span></summary>
+      <summary><span class="svc-num">05</span><span class="svc-name">The Activation</span><span class="svc-desc">The pop up, the live event, the moment people leave the house for. We build it and run it.</span><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M6 6 L18 18 M18 8 V18 H8"/></svg></span></summary>
       <div class="svc-body"><ul><li>Pop Ups</li><li>Live &amp; Brand Activations</li><li>Events</li><li>Brand Trips</li><li>Experiential</li></ul><a class="svc-link" href="https://calendar.app.google/EU2VC3yn3CXfveAT8" target="_blank">Let's talk &rarr;</a></div>
     </details>
     <details class="svc-row">
-      <summary><span class="svc-num">06</span><span class="svc-name">Foot Traffic</span><span class="svc-desc">Our street interview series. We hit the streets with your product, real people react, and you walk away with real, ad-ready content.</span><span class="svc-arrow" aria-hidden="true">&#8600;</span></summary>
+      <summary><span class="svc-num">06</span><span class="svc-name">Foot Traffic</span><span class="svc-desc">Our street interview series. We hit the streets with your product, real people react, and you walk away with real, ad-ready content.</span><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M6 6 L18 18 M18 8 V18 H8"/></svg></span></summary>
       <div class="svc-body"><ul><li>Street Interviews</li><li>Product Reactions</li><li>Ad-Ready Videos</li><li>Social Clips</li></ul><a class="svc-link" href="https://calendar.app.google/EU2VC3yn3CXfveAT8" target="_blank">Let's talk &rarr;</a></div>
     </details>
     </div>
