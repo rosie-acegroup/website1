@@ -515,10 +515,10 @@ footer{background:var(--black);padding:4rem 3.5rem 2.5rem;width:100%;margin:0;}
 
 .svc-eyebrow,.svc-incl{display:block;font-family:var(--p);font-weight:600;font-size:12px;letter-spacing:0.4em;text-transform:uppercase;color:var(--pink);margin-bottom:1rem;}
 .svc-incl{margin-bottom:1.1rem;}
-.svc-after{display:grid;grid-template-columns:auto auto minmax(0,1fr) 2.5rem;gap:1.5rem;align-items:center;margin-top:2.5rem;padding:1.6rem 1.8rem;background:var(--plum);border-radius:10px;text-decoration:none;transition:background .3s;}
+.svc-after{display:grid;grid-template-columns:auto minmax(0,1fr) 2.5rem;gap:2rem;align-items:center;margin-top:2.5rem;padding:1.6rem 1.8rem;background:var(--plum);border-radius:10px;text-decoration:none;transition:background .3s;}
 .svc-after:hover{background:var(--black);}
 .svc-after-lbl{font-family:var(--p);font-weight:600;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--mauve);}
-.svc-after-name{font-family:var(--p);font-weight:800;font-size:clamp(20px,2.2vw,28px);text-transform:uppercase;color:var(--cream);}
+.svc-after-name{font-family:var(--f);font-weight:700;font-style:italic;font-size:clamp(28px,3vw,40px);line-height:1;color:var(--cream);}
 .svc-after-desc{font-family:var(--p);font-size:15px;line-height:1.6;color:rgba(255,254,248,0.8);}
 .svc-after .svc-arrow{color:var(--cream);}
 .pr{background:var(--cream);padding:7rem 3.5rem;}
@@ -563,8 +563,8 @@ footer{background:var(--black);padding:4rem 3.5rem 2.5rem;width:100%;margin:0;}
   .svc-desc{grid-column:2 / 4;grid-row:2;font-size:15px;}
   .svc-arrow{grid-column:3;grid-row:1;font-size:24px;}
   .svc-after{grid-template-columns:1fr 1.8rem;gap:0.4rem 1rem;padding:1.4rem;}
-  .svc-after-lbl,.svc-after-name,.svc-after-desc{grid-column:1;}
-  .svc-after .svc-arrow{grid-column:2;grid-row:1 / 4;align-self:center;}
+  .svc-after-name,.svc-after-desc{grid-column:1;}
+  .svc-after .svc-arrow{grid-column:2;grid-row:1 / 3;align-self:center;}
   .svc-body{flex-direction:column;align-items:flex-start;padding:0.2rem 0.2rem 1.8rem 3.1rem;}
 }
 </style>
@@ -597,7 +597,7 @@ footer{background:var(--black);padding:4rem 3.5rem 2.5rem;width:100%;margin:0;}
       <div class="svc-body"><ul><li>Street Interviews</li><li>Product Reactions</li><li>Ad-Ready Videos</li><li>Social Clips</li></ul><a class="svc-link" href="https://calendar.app.google/EU2VC3yn3CXfveAT8" target="_blank">Let's talk &rarr;</a></div>
     </details>
     </div>
-    <a class="svc-after" href="https://calendar.app.google/EU2VC3yn3CXfveAT8" target="_blank"><span class="svc-after-lbl">After the activation</span><span class="svc-after-name">Ace+ Membership</span><span class="svc-after-desc">The marketing subscription that keeps you showing up, long after the event is over.</span><span class="svc-arrow" aria-hidden="true">&rarr;</span></a>
+    <a class="svc-after" href="https://calendar.app.google/EU2VC3yn3CXfveAT8" target="_blank"><span class="svc-after-name">Ace+ Membership</span><span class="svc-after-desc">The marketing subscription that keeps you relevant.</span><span class="svc-arrow" aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
 
@@ -669,15 +669,6 @@ a:hover .ft-bar img{transform:scale(1.04);}
 }
 </style>
 
-<!-- ACE+ BAR -->
-<section class="fluid-grad-bg" style="position:relative;overflow:hidden;padding:2.8rem 3.5rem;margin:0;display:block;">
-  
-  <div style="position:relative;z-index:1;text-align:center;padding:0.5rem 0;">
-    <p style="font-family:'Flowers',Georgia,serif;font-weight:700;font-style:italic;font-size:36px;letter-spacing:0.02em;color:#fffef8;margin:0 0 0.4rem;">Sign up for our Ace+ Subscription</p>
-    <p style="font-family:'Poppins',sans-serif;font-weight:300;font-size:14px;color:rgba(255,254,248,0.8);margin:0;">The marketing subscription that helps you show up consistently online.</p>
-  </div>
-</section>
-
 <!-- TESTIMONIALS -->
 <section class="testimonials">
   <div class="testimonials-inner">
@@ -723,6 +714,15 @@ a:hover .ft-bar img{transform:scale(1.04);}
     </div>
       <button class="test-arrow test-arrow-next" data-dir="1" aria-label="Next testimonials">›</button>
     </div>
+  </div>
+</section>
+
+<!-- ACE+ BAR -->
+<section class="fluid-grad-bg" style="position:relative;overflow:hidden;padding:2.8rem 3.5rem;margin:0;display:block;">
+  
+  <div style="position:relative;z-index:1;text-align:center;padding:0.5rem 0;">
+    <p style="font-family:'Flowers',Georgia,serif;font-weight:700;font-style:italic;font-size:36px;letter-spacing:0.02em;color:#fffef8;margin:0 0 0.4rem;">Sign up for our Ace+ Subscription</p>
+    <p style="font-family:'Poppins',sans-serif;font-weight:300;font-size:14px;color:rgba(255,254,248,0.8);margin:0;">The marketing subscription that keeps you relevant.</p>
   </div>
 </section>
 
