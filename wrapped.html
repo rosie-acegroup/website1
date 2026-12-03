@@ -95,26 +95,42 @@ footer a{color:var(--ink)}
   <section class="prompt" id="promptBox" aria-label="The prompt" hidden>
     <h2>The prompt</h2>
     <p>If the button doesn't copy, select the text below and copy it yourself. Your results stay in your own chat.</p>
-    <pre id="prompt">Make my 2026 Claude Wrapped by The Ace Group NY as an interactive artifact. Don't ask me any questions first.
+    <pre id="prompt">Make my 2026 Claude Wrapped by The Ace Group NY. Don't ask me any questions first.
 
-1. Look back through my chats with you from 2026 using your past-chats search, as far back as you can. If you can't see my past chats, use what you remember about me instead. Never make up numbers. If you estimate, say "about".
+STEP 1: LOOK BACK
+Search my past chats with you from 2026, as far back as you can. If you can't see past chats, use what you remember about me. Never make up numbers. If you estimate, say "about".
 
-2. Build ONE artifact: a swipeable story deck: an opening card plus 10 cards with Next and Back buttons. Near-black backgrounds with soft glowing colour (coral, yellow, blue, pink, mint), big bold white text. An original design, no Spotify logos.
-ACE GROUP BRANDING (part of the design on every card, never left out):
-- Top left of every card: a small white logo, the word "acegroup" in DM Serif Display italic from Google Fonts, with "ace" slightly bigger than "group".
-- Bottom of every card, small: "Claude Wrapped by The Ace Group NY".
-- Use DM Serif Display for big headlines and Poppins for other text.
-- Before the quiz, add an opening card: "Your 2026 Claude Wrapped" and a Start button.
-Card 1: Quiz. How many hours did I spend with Claude this year? 4 options. When I tap one, show if I was right and the real answer.
-Card 2: Quiz. How many times did I ask you to edit or rewrite something?
-Card 3: Quiz. How many days did I not use Claude?
-Card 4: My quiz score out of 3.
-Card 5: My most-used prompt, in big quotes.
-Card 6: What I used Claude for most, top 5 with bars.
-Card 7: My top projects.
-Card 8: My Claude personality: The Perfectionist, The Builder, The Strategist, The Storyteller, The Explorer or The Operator. Show its superpower and one line of proof.
-Card 9: How you see me succeeding in 2027, 3 specific ways based on my chats.
-Card 10: A share card with my numbers and personality, to screenshot. At the bottom, the acegroup logo and "Claude Wrapped by The Ace Group NY · acegroupny.com"</pre>
+STEP 2: WRITE MY RESULTS IN THE CHAT FIRST
+Before building anything, write my results as a short list in the chat:
+- Hours with Claude this year
+- Times I asked you to edit or rewrite something
+- Days I didn't use Claude
+- My most-used prompt (under 15 words) and roughly how many times
+- Top 5 things I used Claude for, with percentages
+- My top projects
+- My Claude personality: The Perfectionist, The Builder, The Strategist, The Storyteller, The Explorer or The Operator, with its superpower and one line of proof
+- 3 specific ways you see me succeeding in 2027
+
+STEP 3: BUILD THE ARTIFACT FROM THOSE RESULTS
+Build ONE simple HTML artifact (plain HTML, CSS and JavaScript, no React, no libraries) that shows one card at a time with Back and Next buttons that always work. Keep the code short. Put my results in one JavaScript object at the top.
+
+Cards, in order:
+1. "Your 2026 Claude Wrapped" with a Start button
+2. Quiz: How many hours did I spend with Claude? 4 options. Tapping one shows if I was right and the real answer.
+3. Quiz: How many times did I ask you to edit or rewrite something? Same style.
+4. Quiz: How many days did I not use Claude? Same style.
+5. My quiz score out of 3
+6. My most-used prompt, big, in quotes
+7. What I used Claude for most, with bars
+8. My top projects
+9. My Claude personality, its superpower and the proof
+10. How you see me succeeding in 2027
+11. A share card with all my numbers and personality
+
+Look: near-black cards with soft glowing colour (coral, yellow, blue, pink, mint), big white text in DM Serif Display, other text in Poppins (Google Fonts, with serif and sans-serif fallbacks). An original design, no Spotify logos.
+On every card: a small white "acegroup" logo top left (DM Serif Display italic text), and "Claude Wrapped by The Ace Group NY" small at the bottom. The share card ends with "Claude Wrapped by The Ace Group NY · acegroupny.com".
+
+If the artifact doesn't show, or I tell you it's blank, rebuild it smaller using the results from Step 2.</pre>
   </section>
 
   <footer>
