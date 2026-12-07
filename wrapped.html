@@ -73,7 +73,7 @@ footer a{color:var(--ink)}
     <form class="gate" id="gate" novalidate>
       <label>First name<input id="f-name" name="name" autocomplete="given-name" required maxlength="80"></label>
       <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120"></label>
-      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="hp" name="hp_x" tabindex="-1" autocomplete="new-password" aria-hidden="true">
       <button class="btn" id="unlock" type="submit">Get the prompt</button>
       <p class="fine">You'll join The Ace Group NY email list for Claude tips and updates. Unsubscribe anytime.</p>
       <span class="msg" id="gmsg" role="status"></span>
@@ -165,20 +165,32 @@ const $=id=>document.getElementById(id);
 const API='https://ace-crm.rosie-d48.workers.dev/api/wrapped-signup',KEY='ace-wrapped-unlocked';
 const pre=$('prompt'),msg=$('msg'),gmsg=$('gmsg');
 function unlock(){ $('gate').hidden=true; $('unlocked').hidden=false; $('promptBox').hidden=false; $('projBox').hidden=false; }
+const PEND='ace-wrapped-pending';
+async function send(body){ // text/plain = no preflight, so in-app browsers (Instagram) get through
+  for(let i=0;i<3;i++){
+    try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);
+      const r=await fetch(API,{method:'POST',headers:{'content-type':'text/plain;charset=UTF-8'},body,signal:ctl.signal,keepalive:true});
+      clearTimeout(t); if(r.ok||r.status===400) return r;}catch(e){}
+    await new Promise(z=>setTimeout(z,800*(i+1)));
+  }
+  return null;
+}
 try{ if(localStorage.getItem(KEY)) unlock(); }catch(e){}
+try{ const p=localStorage.getItem(PEND); if(p) send(p).then(r=>{ if(r&&r.ok) localStorage.removeItem(PEND) }); }catch(e){}
 $('gate').addEventListener('submit',async e=>{
   e.preventDefault();
-  const name=$('f-name').value.trim(),email=$('f-email').value.trim(),hp=e.target.website.value;
+  const name=$('f-name').value.trim(),email=$('f-email').value.trim(),hp=e.target.hp_x.value;
   gmsg.classList.remove('bad');
   if(!name){gmsg.textContent='Add your first name.';gmsg.classList.add('bad');$('f-name').focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){gmsg.textContent='Add a valid email.';gmsg.classList.add('bad');$('f-email').focus();return}
   const btn=$('unlock');btn.disabled=true;btn.textContent='One sec\u2026';
-  try{
-    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);
-    const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,email,website:hp}),signal:ctl.signal});
-    clearTimeout(t);
-    if(r.status===400){const j=await r.json().catch(()=>({}));gmsg.textContent=j.error||'Check your name and email.';gmsg.classList.add('bad');btn.disabled=false;btn.textContent='Get the prompt';return}
-  }catch(err){/* network hiccup: don't block them from the prompt */}
+  const body=JSON.stringify({name,email,hp_x:hp});
+  const r=await send(body);
+  if(r&&r.status===400){const j=await r.json().catch(()=>({}));gmsg.textContent=j.error||'Check your name and email.';gmsg.classList.add('bad');btn.disabled=false;btn.textContent='Get the prompt';return}
+  if(!r||!r.ok){ /* couldn't reach the list: keep it and try again, never lose it */
+    try{localStorage.setItem(PEND,body)}catch(e){}
+    try{navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([body],{type:'text/plain'}))}catch(e){}
+  }
   try{localStorage.setItem(KEY,'1')}catch(e){}
   unlock();msg.textContent='You\u2019re in. Copy the prompt below.';
 });
